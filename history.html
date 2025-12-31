@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>History — Qubit Questers</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="history">
+  <div class="container">
+    <div class="nav">
+      <div class="brand"><div class="logo">QQ</div><div style="font-weight:700">History</div></div>
+      <div class="navlinks">
+        <a href="index.html">Home</a>
+        <a href="admin.html">Admin</a>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <div class="nav-user"></div>
+        <button class="btn" id="btn-logout">Logout</button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:18px">
+      <h3>Trip & Delivery History</h3>
+      <div id="history-list" class="list"></div>
+    </div>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', ()=> {
+      const list = document.getElementById('history-list');
+      const deliveries = qq.mockAPI.getDeliveries();
+      const activities = qq.mockAPI.getActivities();
+      list.innerHTML = deliveries.map(d => `<div class="item card">${d.type}: ${d.sourceName || '—'} → ${d.destinationName || '—'}<div style="color:var(--muted)">${d.status} • ${new Date(d.ETA).toLocaleString()}</div></div>`).join('') +
+        activities.map(a => `<div class="item card">${a.text}<div style="color:var(--muted)">${new Date(a.ts).toLocaleString()}</div></div>`).join('');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Live Tracking — Qubit Questers</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body data-page="tracking">
+  <div class="container">
+    <div class="nav">
+      <div class="brand"><div class="logo">QQ</div><div style="font-weight:700">Live Tracking</div></div>
+      <div class="navlinks">
+        <a href="index.html">Home</a>
+        <a href="fleet.html">Fleet</a>
+        <a href="analytics.html">Analytics</a>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <div class="nav-user"></div>
+        <button class="btn" id="btn-logout">Logout</button>
+      </div>
+    </div>
+
+    <div style="margin-top:18px" class="card">
+      <h3>Live Fleet Map</h3>
+      <div id="map" style="height:520px;border-radius:10px;overflow:hidden;"></div>
+    </div>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

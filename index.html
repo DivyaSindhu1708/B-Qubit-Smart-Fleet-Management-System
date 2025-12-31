@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Qubit Questers — Sign In / Sign Up</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body data-page="index">
+  <div class="container">
+    <div class="nav">
+      <div class="brand"><div class="logo">QQ</div><div style="font-weight:700">Qubit Questers</div></div>
+      <div class="navlinks">
+        <a href="index.html" class="active">Home</a>
+        <a href="fleet.html">Fleet</a>
+        <a href="tracking.html">Live Tracking</a>
+        <a href="analytics.html">Analytics</a>
+        <a href="admin.html">Admin</a>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <div class="nav-user" style="font-size:13px;color:var(--muted)"></div>
+        <button class="btn" id="btn-logout">Logout</button>
+      </div>
+    </div>
+
+    <div class="hero" style="margin-top:18px">
+      <div class="left">
+        <h1>Qubit Questers — Quantum logistics interface</h1>
+        <p>Combine food delivery, parcels & rides. Explore classical Vs quantum optimization and live fleet tracking.</p>
+
+        <div style="display:flex;gap:12px;margin-top:14px">
+          <div style="flex:1" class="card">
+            <h3 style="margin:0 0 8px 0">Sign In</h3>
+            <form id="form-login">
+              <div><input class="input" name="email" placeholder="Email" required></div>
+              <div style="margin-top:8px"><input class="input" name="password" placeholder="Password" type="password" required></div>
+              <div style="margin-top:8px"><select class="input" name="role">
+                <option value="customer">Customer</option>
+                <option value="driver">Driver</option>
+                <option value="passenger">Passenger</option>
+                <option value="admin">Administrator</option>
+              </select></div>
+              <div class="adminlogin-row" style="display:none;margin-top:8px">
+                <input class="input" name="adminPassLogin" placeholder="Admin password">
+              </div>
+              <div style="display:flex;gap:8px;margin-top:10px">
+                <button class="btn" type="submit">Sign In</button>
+                <button class="btn ghost" type="button" onclick="document.getElementById('form-register').scrollIntoView()">Sign Up</button>
+              </div>
+            </form>
+            <div style="margin-top:8px"><a href="#" style="color:var(--muted)">Forgot password?</a></div>
+          </div>
+
+          <div style="flex:1" class="card">
+            <h3 style="margin:0 0 8px 0">Sign Up</h3>
+            <form id="form-register">
+              <div style="display:flex;gap:8px"><input name="fullname" class="input" placeholder="Full name" required></div>
+              <div style="margin-top:8px"><input name="email" class="input" placeholder="Email" required></div>
+              <div style="margin-top:8px" class="form-row">
+                <input type="password" name="password" class="input" placeholder="Create password" required>
+                <input type="password" name="confirm" class="input" placeholder="Confirm password" required>
+              </div>
+              <div style="margin-top:8px"><select name="role" class="input"><option value="customer">Customer</option><option value="driver">Driver</option><option value="passenger">Passenger</option><option value="admin">Administrator</option></select></div>
+              <div class="admin-row" style="display:none;margin-top:8px">
+                <input class="input" name="adminPass" placeholder="Create admin password">
+              </div>
+              <div style="display:flex;gap:8px;margin-top:10px">
+                <button class="btn" type="submit">Create Account</button>
+                <button class="btn ghost" type="reset">Reset</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="stats" style="margin-top:18px">
+          <div class="stat card">
+            <div class="glow"></div>
+            <h3>Active Vehicles</h3>
+            <p id="stat-vehicles">--</p>
+          </div>
+          <div class="stat card">
+            <h3>Total Deliveries</h3>
+            <p id="stat-deliveries">--</p>
+          </div>
+          <div class="stat card">
+            <h3>Estimated Savings</h3>
+            <p id="stat-savings">--</p>
+          </div>
+          <div class="stat card">
+            <h3>CO₂ Reduction (kg)</h3>
+            <p id="stat-co2">--</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="img" style="min-width:320px"></div>
+    </div>
+
+    <div style="display:flex;gap:12px;margin-top:18px">
+      <div style="flex:1" class="card">
+        <h3 style="margin-top:0">Quick links</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <a class="btn small" href="analytics.html">View Quantum Analytics</a>
+          <a class="btn ghost small" href="fleet.html">Fleet Management</a>
+          <a class="btn small" href="tracking.html">Live Tracking</a>
+          <a class="btn ghost small" href="admin.html">Admin Panel</a>
+        </div>
+      </div>
+      <div style="width:420px" class="card">
+        <h3 style="margin-top:0">Latest activities</h3>
+        <div id="recent-activities" class="list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+  <script>
+    // small stats render
+    document.addEventListener('DOMContentLoaded', () => {
+      const vehicles = qq.mockAPI.getVehicles();
+      const deliveries = qq.mockAPI.getDeliveries();
+      const statsVehicles = document.getElementById('stat-vehicles');
+      const statsDeliveries = document.getElementById('stat-deliveries');
+      statsVehicles.textContent = vehicles.length;
+      statsDeliveries.textContent = deliveries.length;
+      const acts = qq.mockAPI.getActivities();
+      const wrap = document.getElementById('recent-activities');
+      wrap.innerHTML = acts.slice(0,6).map(a => `<div class="item">${a.text}<div style="font-size:12px;color:var(--muted)">${new Date(a.ts).toLocaleString()}</div></div>`).join('');
+      // computed savings demo:
+      const savings = (vehicles.length * 4.5).toFixed(2);
+      document.getElementById('stat-savings').textContent = qq.formatMoney(savings);
+      document.getElementById('stat-co2').textContent = (vehicles.length * 3.2).toFixed(2);
+    });
+  </script>
+</body>
+</html>

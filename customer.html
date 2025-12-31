@@ -1,0 +1,76 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Customer — Qubit Questers</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="customer">
+  <div class="container">
+    <div class="nav">
+      <div class="brand"><div class="logo">QQ</div><div style="font-weight:700">Customer Portal</div></div>
+      <div class="navlinks">
+        <a href="index.html">Home</a>
+        <a href="tracking.html">Track Order</a>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <div class="nav-user"></div>
+        <button class="btn" id="btn-logout">Logout</button>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:12px;margin-top:18px">
+      <div style="flex:1">
+        <div class="card">
+          <h3>Book a Ride / Delivery</h3>
+          <form id="customer-book">
+            <div style="display:flex;gap:8px">
+              <select class="input" name="type"><option value="food">Food</option><option value="parcel">Parcel</option><option value="ride">Ride</option></select>
+              <input class="input" name="src" placeholder="Pickup location">
+            </div>
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <input class="input" name="dst" placeholder="Drop location">
+              <input class="input" name="note" placeholder="Note (optional)">
+            </div>
+            <div style="margin-top:8px"><button class="btn">Create Booking</button></div>
+          </form>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h3>Your Bookings</h3>
+          <div id="customer-bookings" class="list"></div>
+        </div>
+      </div>
+
+      <div style="width:360px">
+        <div class="card">
+          <h3>Track Order</h3>
+          <p style="color:var(--muted)">Open Live Tracking to see vehicles move in real time.</p>
+          <a class="btn" href="tracking.html">Open Live Tracking</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('customer-book');
+      form.addEventListener('submit', async (ev)=> {
+        ev.preventDefault();
+        const type = form.type.value;
+        const src = form.src.value || 'Unknown';
+        const dst = form.dst.value || 'Unknown';
+        await qq.mockAPI.addDelivery({ type, sourceName: src, destinationName: dst, ETA: new Date().toISOString(), status:'pending' });
+        qq.showToast('Booking created');
+        form.reset();
+        // refresh list
+        const list = document.getElementById('customer-bookings');
+        const ds = qq.mockAPI.getDeliveries();
+        list.innerHTML = ds.map(d => `<div class="item card">${d.type} • ${d.sourceName} → ${d.destinationName}<div style="color:var(--muted)">${d.status}</div></div>`).join('');
+      });
+    });
+  </script>
+</body>
+</html>
